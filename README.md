@@ -43,7 +43,7 @@
 * **Baseline Físico (Punto de comparación sin IA):** 
   Se utiliza como referencia la estimación teórica determinista disponible en los datos de entrenamiento( feature: `eta_teorico_actual`), definida cinemáticamente a partir de la relación entre la distancia restante sobre la traza y la velocidad comercial vigente del tramo:
 
-  $$\text{ETA}_{\text{baseline}} = \frac{\text{distancia\_restante\_km}}{\text{velocidad\_tramo\_kmh}} \times 3600$$
+  $$\text{ETA}_{\text{baseline}} = \frac{\text{distancia\_restante\_km}}{\text{velocidad\_tramo}}$$
 
   Este cálculo asume un desplazamiento uniforme y continuo hasta la parada de destino, ignorando factores operativos no lineales propios del transporte urbano como detenciones en paradas intermedias, tiempos de ascenso y descenso de pasajeros, semáforos y variaciones horarias de congestión.
 
