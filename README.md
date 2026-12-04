@@ -66,7 +66,7 @@ El proyecto está distribuido de la siguiente forma:
 
 ```text
 ├── data/                   # Datasets crudos y procesados (Excluido en .gitignore)
-|   └── dataharvesterbot/   # Bot recolector de datos telemétricos, tráfico y clima
+|   └── dataharvesterbot/   # Bot recolector de datos telemétricos, tráfico y clima (Esto es un SUBMODULO del repositorio)
 ├── images/                 # Recursos gráficos y capturas del análisis exploratorio
 ├── models/                 # Artefactos de modelos entrenados serializados
 ├── notebooks/              # Cuadernos Jupyter de exploración (EDA), prototipado y pipelines
@@ -87,6 +87,8 @@ El flujo de transformación implementado convierte los logs crudos en un dataset
 3. **Cruce Espacial y Construcción del Target (`eta_segundos`):** Cruce por `shape_id` con el catálogo de paradas para calcular `distancia_restante_km`. El tiempo real de llegada (`tiempo_llegada`) se infiere a partir del primer reporte posterior a la desaparición de cada parada en el feed activo del viaje.
 5. **Codificación de Variables Categóricas:** Mapeo binario de `current_status` (`STOPPED_AT: 0`, `IN_TRANSIT_TO: 1`) y ordinal de `occupancy_status` (`1` a `3`).
 
+Estre proceso llevo el dataset incial de ~11500 filas a un total de ~106.831 filas
+
 Para más detalles consultar el archivo "notebooks/02_eda_pipeline_M1"
 
 
@@ -94,15 +96,15 @@ Para más detalles consultar el archivo "notebooks/02_eda_pipeline_M1"
 
 ### 5.1. Requisitos Previos
 
-* Python `>= 3.10`
+* Python `>= 3.12`
 * Gestor de entornos virtuales `venv`
 
 ### 5.2. Instalación y Configuración
 
 1. **Clonar el repositorio:**
 ```bash
-git clone https://github.com/AntoBadami/routing-engine.git
-cd routing-engine
+git clone https://github.com/AntoBadami/bus-eta-predictor.git
+cd bus-eta-predictor
 
 ```
 
@@ -130,12 +132,12 @@ con el entorno virtual creado previamente y activado:
 
 *(Requiere ubicar `paradas_distancia_traza.csv` (descargable desde https://drive.google.com/file/d/1nDVbtWAsbKG7WLKYq4cX7wwbgH5L9mqE/view?usp=drive_link) dentro de la carpeta `/data`, asi como el archivo GTFS.zip descargado desde https://www.mbta.com/developers/gtfs).*
 
-Es necesario crear un archivo .env (basarse en .env.example) dentro del back donde se colocaran las API key de Tomtom y MBTA.
+Es necesario crear un archivo .env (basarse en .example.env) dentro del back donde se colocaran las API key de Tomtom y MBTA.
 Dichas keys se pueden gestionar en https://my.tomtom.com/ y https://api-v3.mbta.com/portal respectivamente
 
 2. **Ejecutar frontend:**
 ```bash
-    cd src/frontend # pararse en el directorio del frontend
+    cd src/front # pararse en el directorio del frontend
     npm install     # Instalación de dependencias
     npm run dev     # Iniciar app web
 ```
