@@ -13,7 +13,8 @@ ROUTE_ID = "1"
 
 GTFS_ZIP = ROOT_DIR / "data" / "GTFS.zip"
 PARADAS_CSV = ROOT_DIR / "data" / "paradas_distancia_traza.csv"
-MODEL_PATH = ROOT_DIR / "models" / "modelo_eta_lgbm.pkl"
+# MODEL_PATH = ROOT_DIR / "models" / "modelo_eta_lgbm.pkl"
+MODEL_PATH = ROOT_DIR / "models" / "modelo_eta_lgbm_20261204_163950_mae159s.pkl"
 
 # shape_id de la traza que se usa para cada sentido (los de stops_along_route.py)
 SHAPE_BY_DIRECTION = {0: "010154", 1: "010156"}

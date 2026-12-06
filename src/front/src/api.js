@@ -1,7 +1,11 @@
 async function request(url, options) {
   const res = await fetch(url, options)
   const data = await res.json().catch(() => ({}))
-  if (!res.ok) throw new Error(data.detail || `Error ${res.status}`)
+  if (!res.ok) {
+    const d = data.detail
+    const msg = Array.isArray(d) ? d.map((e) => e.msg).join('. ') : d
+    throw new Error(msg || `Error ${res.status}`)
+  }
   return data
 }
 

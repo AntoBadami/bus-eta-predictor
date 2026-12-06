@@ -24,11 +24,10 @@ class PassthroughSanitizer:
         return raw
 
 
-# --- Ajustá estos nombres si en tu dict se llaman distinto ---
 CLAVES_REQUERIDAS = ("vehicle", "trafico", "timestamp")
 CAMPOS_VELOCIDAD = ("current_speed", "free_flow_speed")        # km/h
 CAMPOS_TIEMPO = ("current_travel_time", "freeflow_travel_time")  # segundos
-VELOCIDAD_MAX_KMH = 90  # mismo criterio que el pipeline de entrenamiento
+VELOCIDAD_MAX_KMH = 90  
 
 
 class RangeSanitizer:
@@ -45,7 +44,7 @@ class RangeSanitizer:
         if not isinstance(raw["timestamp"], datetime):
             raise DatosInvalidosError("timestamp inválido: se esperaba un datetime")
 
-        data = deepcopy(raw)  # no mutamos la entrada original
+        data = deepcopy(raw) 
         trafico = data["trafico"]
         if not isinstance(trafico, dict):
             raise DatosInvalidosError("El bloque de tráfico es inválido")

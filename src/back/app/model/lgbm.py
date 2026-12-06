@@ -8,6 +8,11 @@ class LGBMETAModel(ETAModel):
     def __init__(self, path):
         self._model = joblib.load(path)
 
+    @property
+    def feature_names(self) -> list[str]:
+        m = self._model
+        return list(getattr(m, "feature_name_", None) or m.booster_.feature_name())
+
     def predict(self, X: pd.DataFrame) -> float:
         pred = self._model.predict(X)
         return float(np.clip(pred, 0, None)[0])

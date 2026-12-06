@@ -135,7 +135,7 @@ onMounted(loadDirection)
       <div>
         <h1>Ruta 1: cuánto falta para tu colectivo</h1>
         <p class="lede">
-          Estimamos la llegada con la ubicación del colectivo, el clima y el tráfico.
+          Estimamos la llegada con la ubicación del colectivo, la distancia a la parada, el tráfico y la hora del día.
         </p>
       </div>
     </header>
@@ -253,7 +253,7 @@ onMounted(loadDirection)
         </div>
 
         <div v-if="result" class="sheet">
-          <h2>Datos usados en el cálculo</h2>
+          <h2>Datos del momento</h2>
           <div class="facts">
             <section>
               <h3>Clima</h3>

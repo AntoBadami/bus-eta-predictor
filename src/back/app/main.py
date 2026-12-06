@@ -12,12 +12,22 @@ from app.sanitizer.base import RangeSanitizer
 from app.model.lgbm import LGBMETAModel
 from app.service import ETAService
 from app.clients import traffic
+from app.features import COLUMNAS
 
 app = FastAPI(title="ETA colectivos MBTA - ruta 1")
 
 # Para cambiar la sanitización o el modelo en el futuro, solo se tocan estas dos líneas:
 sanitizer = RangeSanitizer()
 modelo = LGBMETAModel(config.MODEL_PATH)
+
+if modelo.feature_names != COLUMNAS:
+    faltan = [c for c in modelo.feature_names if c not in COLUMNAS]
+    sobran = [c for c in COLUMNAS if c not in modelo.feature_names]
+    raise RuntimeError(
+        f"Las features no coinciden con el modelo. "
+        f"Faltan en features.py: {faltan}. Sobran: {sobran}. "
+        f"Orden del modelo: {modelo.feature_names}"
+    )
 
 servicio = ETAService(
     traza=ProcesadorTraza(config.GTFS_ZIP, set(config.SHAPE_BY_DIRECTION.values())),
