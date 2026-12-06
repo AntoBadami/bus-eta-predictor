@@ -1,12 +1,14 @@
+from typing import Literal
+
 from fastapi import FastAPI, Query
 from fastapi.responses import JSONResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from app import config
 from app.errors import ETAError
 from app.geo.traza import ProcesadorTraza
 from app.geo.paradas import CatalogoParadas
-from app.sanitizer.base import PassthroughSanitizer
+from app.sanitizer.base import RangeSanitizer
 from app.model.lgbm import LGBMETAModel
 from app.service import ETAService
 from app.clients import traffic
@@ -14,7 +16,7 @@ from app.clients import traffic
 app = FastAPI(title="ETA colectivos MBTA - ruta 1")
 
 # Para cambiar la sanitización o el modelo en el futuro, solo se tocan estas dos líneas:
-sanitizer = PassthroughSanitizer()
+sanitizer = RangeSanitizer()
 modelo = LGBMETAModel(config.MODEL_PATH)
 
 servicio = ETAService(
@@ -26,10 +28,9 @@ servicio = ETAService(
 
 
 class ETARequest(BaseModel):
-    vehicle_id: str
-    direction_id: int
-    stop_id: str
-
+    vehicle_id: str = Field(..., min_length=1)
+    direction_id: Literal[0, 1]
+    stop_id: str = Field(..., min_length=1)
 
 @app.exception_handler(ETAError)
 async def eta_error_handler(request, exc: ETAError):
